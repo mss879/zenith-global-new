@@ -6,6 +6,20 @@ import gsap from "gsap";
 export default function Preloader() {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Preload critical hero images in the background during preloader playback
+  useEffect(() => {
+    const imagesToPreload = [
+      "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80",
+      "/images/hero_robotic_surgery.png",
+      "/images/hero_ct_scanner.png",
+      "/images/hero_icu_telemetry.png",
+    ];
+    imagesToPreload.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
+
   // Trigger GSAP timeline on mount
   useEffect(() => {
     // Lock scrolling during the intro graphics sequences

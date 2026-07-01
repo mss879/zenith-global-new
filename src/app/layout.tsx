@@ -110,6 +110,27 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Preload critical above-the-fold hero slideshow images */}
+        <link 
+          rel="preload" 
+          as="image" 
+          href="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80" 
+        />
+        <link 
+          rel="preload" 
+          as="image" 
+          href="/images/hero_robotic_surgery.png" 
+        />
+        <link 
+          rel="preload" 
+          as="image" 
+          href="/images/hero_ct_scanner.png" 
+        />
+        <link 
+          rel="preload" 
+          as="image" 
+          href="/images/hero_icu_telemetry.png" 
+        />
       </head>
       <body className="min-h-full flex flex-col bg-obsidian-canvas text-slate-800 font-sans selection:bg-brand-cyan/20 selection:text-brand-cyan">
         {/* Global Transparent Header */}
